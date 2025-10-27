@@ -23,6 +23,5 @@ export const t = initTRPC
 
 export const router = t.router;
 export const publicProcedure = t.procedure;
-// Example middleware scaffold (add auth later if needed)
 export const middleware = t.middleware;
 export const TRPCUserError = TRPCError;
