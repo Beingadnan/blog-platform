@@ -10,7 +10,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { ImageUpload } from "@/components/ui/image-upload";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { MotionDiv, MotionMain, MotionP } from "@/components/ui/motion";
 import { FileText, Settings, Eye, EyeOff, Pencil, Trash2, Plus } from "lucide-react";
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription,
@@ -137,26 +138,24 @@ export default function DashboardPage() {
   const draftCount = useMemo(() => posts.filter(p => !p.published).length, [posts]);
 
   return (
-    <motion.main
+    <MotionMain
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="max-w-7xl mx-auto p-6 space-y-8"
     >
       {/* Header Section */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <motion.div
+        <MotionDiv
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           className="space-y-1"
         >
           <h1 className="text-3xl font-bold">Dashboard</h1>
           <p className="text-muted-foreground">Manage your blog posts and content</p>
-        </motion.div>
+        </MotionDiv>
         
-        <motion.div 
+        <MotionDiv 
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="flex items-center gap-4"
         >
           <Button
             variant="outline"
@@ -171,12 +170,12 @@ export default function DashboardPage() {
             onCreate={async (v) => createPost.mutateAsync(v)}
             categories={categories ?? []}
           />
-        </motion.div>
+        </MotionDiv>
       </div>
 
       {/* Stats Section */}
       <div className="grid md:grid-cols-3 gap-6">
-        <motion.div
+        <MotionDiv
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
@@ -188,9 +187,9 @@ export default function DashboardPage() {
             </div>
             <p className="text-2xl font-bold">{posts.length}</p>
           </Card>
-        </motion.div>
+        </MotionDiv>
         
-        <motion.div
+        <MotionDiv
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
@@ -202,9 +201,9 @@ export default function DashboardPage() {
             </div>
             <p className="text-2xl font-bold">{publishedCount}</p>
           </Card>
-        </motion.div>
+        </MotionDiv>
         
-        <motion.div
+        <MotionDiv
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
@@ -216,7 +215,7 @@ export default function DashboardPage() {
             </div>
             <p className="text-2xl font-bold">{draftCount}</p>
           </Card>
-        </motion.div>
+        </MotionDiv>
       </div>
 
       {/* Posts List */}
@@ -241,16 +240,16 @@ export default function DashboardPage() {
 
         <AnimatePresence mode="popLayout">
           {isLoading ? (
-            <motion.div
+            <MotionDiv
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               className="p-4 text-sm text-muted-foreground"
             >
               Loading posts…
-            </motion.div>
+            </MotionDiv>
           ) : posts.length === 0 ? (
-            <motion.div
+            <MotionDiv
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -261,11 +260,11 @@ export default function DashboardPage() {
               </div>
               <h3 className="text-lg font-medium">No posts yet</h3>
               <p className="text-sm text-muted-foreground mt-1">Create your first post to get started.</p>
-            </motion.div>
+            </MotionDiv>
           ) : (
             <div className="divide-y divide-border">
               {posts.map((p, idx) => (
-                <motion.div
+                <MotionDiv
                   key={p.id}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -304,13 +303,13 @@ export default function DashboardPage() {
                       onConfirm={() => deletePost.mutate({ id: p.id })}
                     />
                   </div>
-                </motion.div>
+                </MotionDiv>
               ))}
             </div>
           )}
         </AnimatePresence>
       </Card>
-    </motion.main>
+    </MotionMain>
   );
 }
 
@@ -367,7 +366,7 @@ function NewPostDialog({
             />
             <AnimatePresence>
               {error && (
-                <motion.p
+                <MotionP
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
@@ -375,7 +374,7 @@ function NewPostDialog({
                 >
                   <span className="inline-block w-1 h-1 rounded-full bg-destructive" />
                   {error}
-                </motion.p>
+                </MotionP>
               )}
             </AnimatePresence>
           </div>

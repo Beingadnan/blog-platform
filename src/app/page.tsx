@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { motion } from "framer-motion";
+import { MotionDiv, MotionSpan } from "@/components/ui/motion";
 import { Globe, FileText, Palette, Tag } from "lucide-react";
 
 export default function LandingPage() {
@@ -12,13 +12,13 @@ export default function LandingPage() {
       {/* Hero Section */}
       <section className="min-h-[90vh] relative flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern opacity-5" />
-        <motion.div
+        <MotionDiv
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className="relative max-w-5xl mx-auto text-center px-4 py-20"
         >
-          <motion.div
+          <MotionDiv
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.2 }}
@@ -30,7 +30,7 @@ export default function LandingPage() {
           <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-3xl mx-auto">
             A modern blogging platform built for creators who want to focus on what matters most - their content.
           </p>
-          <motion.div 
+          <MotionDiv 
             className="flex gap-6 justify-center"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -39,13 +39,13 @@ export default function LandingPage() {
             <Link href="/posts">
               <Button size="lg" className="text-lg px-8">
                 Start Reading
-                <motion.span
+                <MotionSpan
                   className="ml-2"
                   animate={{ x: [0, 4, 0] }}
                   transition={{ repeat: Infinity, duration: 1.5 }}
                 >
                   →
-                </motion.span>
+                </MotionSpan>
               </Button>
             </Link>
             <Link href="/dashboard">
@@ -53,13 +53,13 @@ export default function LandingPage() {
                 Write a Post
               </Button>
             </Link>
-          </motion.div>
-        </motion.div>
+          </MotionDiv>
+        </MotionDiv>
       </section>
 
       {/* Features Section */}
       <section className="py-24 px-4 bg-muted/50">
-        <motion.div
+        <MotionDiv
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -71,7 +71,7 @@ export default function LandingPage() {
             <span className="text-primary"> amazing content</span>
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
+            <MotionDiv whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
               <Card className="p-6 h-full border-primary/20 hover:border-primary/40 transition-colors">
                 <Globe className="w-12 h-12 text-primary mb-4" />
                 <h3 className="text-xl font-semibold mb-3">Global Reach</h3>
@@ -79,8 +79,8 @@ export default function LandingPage() {
                   Share your stories with readers from around the world instantly.
                 </p>
               </Card>
-            </motion.div>
-            <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
+            </MotionDiv>
+            <MotionDiv whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
               <Card className="p-6 h-full border-primary/20 hover:border-primary/40 transition-colors">
                 <FileText className="w-12 h-12 text-primary mb-4" />
                 <h3 className="text-xl font-semibold mb-3">Rich Editor</h3>
@@ -88,8 +88,8 @@ export default function LandingPage() {
                   Write beautiful posts with our powerful markdown editor.
                 </p>
               </Card>
-            </motion.div>
-            <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
+            </MotionDiv>
+            <MotionDiv whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
               <Card className="p-6 h-full border-primary/20 hover:border-primary/40 transition-colors">
                 <Palette className="w-12 h-12 text-primary mb-4" />
                 <h3 className="text-xl font-semibold mb-3">Beautiful Design</h3>
@@ -97,8 +97,8 @@ export default function LandingPage() {
                   Modern, responsive design with dark mode support.
                 </p>
               </Card>
-            </motion.div>
-            <motion.div whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
+            </MotionDiv>
+            <MotionDiv whileHover={{ y: -8 }} transition={{ duration: 0.3 }}>
               <Card className="p-6 h-full border-primary/20 hover:border-primary/40 transition-colors">
                 <Tag className="w-12 h-12 text-primary mb-4" />
                 <h3 className="text-xl font-semibold mb-3">Categories</h3>
@@ -106,14 +106,14 @@ export default function LandingPage() {
                   Organize content with powerful category management.
                 </p>
               </Card>
-            </motion.div>
+            </MotionDiv>
           </div>
-        </motion.div>
+        </MotionDiv>
       </section>
 
       {/* CTA Section */}
       <section className="py-24 px-4">
-        <motion.div
+        <MotionDiv
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
@@ -132,7 +132,7 @@ export default function LandingPage() {
               </Button>
             </Link>
           </Card>
-        </motion.div>
+        </MotionDiv>
       </section>
 
       {/* Footer */}
